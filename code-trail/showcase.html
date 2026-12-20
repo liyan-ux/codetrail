@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="码途 CodeTrail 作品展示：给大学新生的编程闯关手册。六门语言、31 个关卡、8 个专业、拍照问小码与 Android 1.2。">
+  <meta name="theme-color" content="#F5EEDF">
+  <title>作品展示 · 码途 CodeTrail</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --paper: #f5eedf;
+      --paper-2: #fbf7ec;
+      --paper-3: #efe5d2;
+      --ink: #1f2a30;
+      --ink-2: #354850;
+      --muted: #6d7a79;
+      --line: #d8ccb8;
+      --coral: #f26b5e;
+      --coral-deep: #a93a31;
+      --yellow: #f2c14e;
+      --yellow-deep: #7a5600;
+      --mint: #69c9a3;
+      --mint-deep: #0e5b45;
+      --sky: #5b8fc9;
+      --lilac: #b7a6f6;
+      --white: #fffdf7;
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-soft: 0 18px 44px rgba(31, 42, 48, .11);
+      --display: "Noto Serif SC", "Songti SC", "STSong", SimSun, Georgia, serif;
+      --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+      --radius: 22px;
+      --page: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(31, 42, 48, .07) .75px, transparent .75px),
+        radial-gradient(rgba(242, 107, 94, .045) .75px, transparent .75px);
+      background-position: 0 0, 13px 13px;
+      background-size: 26px 26px, 26px 26px;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { color: var(--ink); background: var(--yellow); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1.16; }
+    .mono { font-family: var(--mono); }
+    .shell { width: min(var(--page), calc(100% - 48px)); margin: 0 auto; }
+    .top-rule {
+      height: 9px;
+      background: linear-gradient(90deg, var(--coral) 0 12.5%, var(--yellow) 0 25%, var(--mint) 0 37.5%, var(--lilac) 0 50%, var(--sky) 0 62.5%, var(--coral) 0 75%, var(--yellow) 0 87.5%, var(--mint) 0 100%);
+    }
+    .skip-link {
+      position: fixed; top: -100px; left: 20px; z-index: 200;
+      padding: 10px 16px; color: var(--paper); background: var(--ink);
+      border-radius: 8px; box-shadow: var(--shadow);
+    }
+    .skip-link:focus { top: 16px; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+
+    /* header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(245, 238, 223, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .nav { display: flex; align-items: center; gap: 28px; min-height: 74px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+    .brand img { width: 43px; height: 43px; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 2px 2px 0 var(--ink); background: var(--paper-2); }
+    .brand strong { display: block; font-family: var(--display); font-size: 20px; line-height: 1.05; letter-spacing: -.02em; }
+    .brand small { display: block; margin-top: 3px; font-family: var(--mono); font-size: 8.5px; letter-spacing: .2em; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: 14px; font-weight: 700; }
+    .nav-links a { padding: 7px 0; border-bottom: 2px solid transparent; }
+    .nav-links a:hover { border-color: var(--coral); }
+    .nav-actions { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; padding: 0 18px;
+      border: 2px solid var(--ink); border-radius: 10px;
+      font-family: var(--sans); font-size: 14px; font-weight: 800;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform .14s ease, box-shadow .14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-primary { color: var(--ink); background: var(--coral); }
+    .btn-ghost { color: var(--ink); background: var(--paper-2); }
+    .btn-dark { color: var(--paper); background: var(--ink); }
+    .btn-sm { min-height: 36px; padding: 0 13px; font-size: 12.5px; box-shadow: 2px 2px 0 var(--ink); }
+
+    /* hero */
+    .hero { padding: 64px 0 62px; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: 55px; align-items: center; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 23px;
+      padding: 6px 13px; border: 2px solid var(--ink); border-radius: 999px;
+      background: var(--paper-2); box-shadow: 2px 2px 0 var(--ink);
+      font-size: 11px; font-weight: 800; letter-spacing: .04em;
+    }
+    .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); flex: 0 0 auto; }
+    .hero h1 { margin-bottom: 21px; font-size: clamp(46px, 5.5vw, 70px); line-height: 1.1; }
+    .title-mark { display: inline; background: linear-gradient(transparent 77%, var(--yellow) 0); padding: 0 3px 2px; }
+    .hero-lead { max-width: 590px; margin-bottom: 25px; color: var(--ink-2); font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-bottom: 20px; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 8px 19px; margin-bottom: 28px; color: var(--muted); font-size: 12px; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-note b { color: var(--ink); font-weight: 800; }
+    .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+    .dot.coral { background: var(--coral); }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); max-width: 600px; }
+    .stat { padding: 14px 15px 0 0; }
+    .stat + .stat { padding-left: 18px; border-left: 1px solid var(--line); }
+    .stat strong { display: block; font-family: var(--display); font-size: 38px; line-height: 1.05; letter-spacing: -.04em; }
+    .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
+    .stage { position: relative; min-height: 545px; display: flex; align-items: center; justify-content: center; }
+    .ring { position: absolute; border: 1px solid rgba(242, 107, 94, .34); border-radius: 50%; pointer-events: none; }
+    .ring.one { width: 500px; height: 500px; }
+    .ring.two { width: 610px; height: 610px; border-color: rgba(105, 201, 163, .36); }
+    .browser {
+      position: relative; z-index: 2; width: min(100%, 505px);
+      overflow: hidden; border: 2px solid var(--ink); border-radius: 18px;
+      background: var(--white); box-shadow: 7px 7px 0 var(--ink);
+      transform: rotate(1.4deg);
+    }
+    .browser-bar { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: var(--ink); }
+    .browser-bar i { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--coral); }
+    .browser-bar i:nth-child(2) { background: var(--yellow); }
+    .browser-bar i:nth-child(3) { background: var(--mint); }
+    .browser-url { margin-left: 8px; padding: 2px 12px; border-radius: 999px; background: #304047; color: #c9d4d6; font-family: var(--mono); font-size: 9px; letter-spacing: .02em; }
+    .browser-body { aspect-ratio: 1.14; overflow: hidden; background: var(--paper); }
+    .browser-body img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .app-sticker {
+      position: absolute; z-index: 5; left: 4px; bottom: 55px; width: 94px; height: 94px;
+      padding: 6px; border: 2px solid var(--ink); border-radius: 22px;
+      background: var(--paper-2); box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-5deg);
+    }
+    .app-sticker img { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+    .float-tag {
+      position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border: 2px solid var(--ink); border-radius: 9px;
+      background: var(--white); box-shadow: 2px 2px 0 var(--ink);
+      font-size: 11px; font-weight: 800; white-space: nowrap;
+    }
+    .float-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+    .float-tag.a { top: 57px; right: 15px; transform: rotate(2deg); }
+    .float-tag.b { right: 8px; bottom: 139px; transform: rotate(-2deg); }
+    .float-tag.b::before { background: var(--sky); }
+    .float-tag.c { left: 55px; top: 128px; transform: rotate(-2deg); background: var(--mint); }
+    .float-tag.c::before { background: var(--ink); }
+    .stage-badge {
+      position: absolute; z-index: 4; right: 43px; top: 8px;
+      padding: 6px 11px; background: var(--yellow); border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink); font-family: var(--mono); font-size: 10px; font-weight: 700;
+      transform: rotate(2deg);
+    }
+
+    /* sections */
+    .section { padding: 82px 0; }
+    .band-paper { background: var(--paper-2); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    .section-head { display: grid; grid-template-columns: 1.25fr .75fr; gap: 45px; align-items: end; margin-bottom: 35px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--coral-deep); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 18px; height: 2px; background: currentColor; }
+    .section h2 { margin-bottom: 0; font-size: clamp(32px, 3.7vw, 48px); }
+    .section-lead { margin: 0 0 5px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+    .statement {
+      margin: 0; padding: 24px 27px; border: 2px solid var(--ink); border-radius: 16px;
+      background: var(--ink); color: var(--paper); box-shadow: 5px 5px 0 var(--coral);
+      font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1.6;
+    }
+    .statement em { color: var(--yellow); font-style: normal; }
+
+    .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+    .reason { padding: 23px 22px; border: 2px solid var(--ink); border-radius: 17px; background: var(--paper-2); box-shadow: 3px 3px 0 var(--ink); }
+    .reason .num { display: block; margin-bottom: 12px; color: var(--coral); font-family: var(--mono); font-size: 12px; font-weight: 700; }
+    .reason h3 { margin-bottom: 7px; font-size: 22px; }
+    .reason p { margin-bottom: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+
+    .portal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .portal {
+      --accent: var(--coral);
+      position: relative; display: flex; flex-direction: column; min-height: 235px;
+      padding: 26px 27px 21px; border: 2px solid var(--ink); border-top: 7px solid var(--accent);
+      border-radius: 19px; background: var(--paper-2); box-shadow: var(--shadow);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .portal:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--ink); }
+    .portal-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .portal-icon { display: grid; place-items: center; width: 46px; height: 46px; border: 2px solid var(--ink); border-radius: 12px; background: var(--accent); box-shadow: 2px 2px 0 var(--ink); }
+    .portal-icon svg { width: 22px; height: 22px; }
+    .portal-index { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+    .portal h3 { margin-bottom: 8px; font-size: 27px; }
+    .portal p { margin-bottom: 17px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+    .portal-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 700; }
+    .portal-foot span:last-child { color: var(--ink); }
+    .portal:nth-child(1) { --accent: var(--yellow); }
+    .portal:nth-child(2) { --accent: var(--lilac); }
+    .portal:nth-child(3) { --accent: var(--mint); }
+    .portal:nth-child(4) { --accent: var(--coral); }
+
+    .extra-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .extra { display: flex; gap: 14px; align-items: flex-start; padding: 19px 18px; border: 2px solid var(--ink); border-radius: 15px; background: var(--paper-2); box-shadow: 2px 2px 0 var(--ink); }
+    .extra-mark { display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; border: 2px solid var(--ink); border-radius: 10px; background: var(--white); font-family: var(--mono); font-size: 14px; font-weight: 700; }
+    .extra h3 { margin-bottom: 4px; font-size: 16px; }
+    .extra p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+
+    .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 42px; }
+    .shot { margin: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper-2); box-shadow: var(--shadow); }
+    .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 2px solid var(--ink); }
+    .shot figcaption { padding: 15px 18px 17px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+    .shot figcaption b { display: block; margin-bottom: 3px; color: var(--ink); font-family: var(--sans); font-size: 14px; }
+
+    /* dark AI band */
+    .ai-band { padding: 78px 0 83px; background: var(--ink); color: var(--paper); }
+    .ai-band .eyebrow { color: var(--yellow); }
+    .ai-band .section h2 { color: var(--paper); }
+    .ai-band .section-lead { color: #b8c7c9; }
+    .ai-top { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: end; margin-bottom: 29px; }
+    .ai-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
+    .ai-step { min-height: 144px; padding: 17px 15px; border: 1px solid #48606b; border-radius: 13px; background: #22343c; }
+    .ai-step .n { display: block; margin-bottom: 12px; color: var(--mint); font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .ai-step h3 { margin-bottom: 6px; color: var(--paper); font-family: var(--sans); font-size: 15px; letter-spacing: 0; }
+    .ai-step p { margin: 0; color: #aebdc1; font-size: 11.5px; line-height: 1.6; }
+    .ai-split { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 17px; }
+    .ai-card { padding: 19px 21px; border: 1px solid #48606b; border-radius: 15px; background: #17272e; }
+    .ai-card h3 { margin-bottom: 9px; font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
+    .ai-card ul { margin: 0; padding: 0; list-style: none; color: #b9c8ca; font-size: 12.5px; line-height: 1.8; }
+    .ai-card li::before { content: "↳ "; color: var(--coral); }
+    .ai-card.human h3 { color: var(--yellow); }
+    .ai-card.machine h3 { color: var(--mint); }
+
+    /* team */
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .member { --member: var(--yellow); padding: 23px 22px 21px; border: 2px solid var(--ink); border-top: 8px solid var(--member); border-radius: 18px; background: var(--paper-2); box-shadow: var(--shadow); }
+    .member:nth-child(2) { --member: var(--mint); }
+    .member:nth-child(3) { --member: var(--lilac); }
+    .member-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .initial { display: grid; place-items: center; flex: 0 0 auto; width: 59px; height: 59px; border: 2px solid var(--ink); border-radius: 50%; background: var(--member); box-shadow: 2px 2px 0 var(--ink); font-family: var(--display); font-size: 28px; font-weight: 800; }
+    .member h3 { margin: 0; font-size: 23px; }
+    .member .role { margin-top: 2px; color: var(--coral-deep); font-size: 11px; font-weight: 800; }
+    .member .quote { margin-bottom: 15px; font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.4; }
+    .member p { margin-bottom: 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+    .member-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .member-tags span { padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink-2); font-size: 10.5px; font-weight: 700; }
+
+    /* system */
+    .system-grid { display: grid; grid-template-columns: .83fr 1.17fr; gap: 28px; align-items: center; }
+    .system-copy h2 { margin-bottom: 16px; font-size: clamp(31px, 3.2vw, 42px); }
+    .system-copy p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .system-facts { display: grid; gap: 9px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .system-facts li { display: flex; gap: 10px; align-items: baseline; padding-bottom: 9px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+    .system-facts b { display: inline-block; min-width: 68px; color: var(--coral-deep); font-family: var(--mono); font-size: 10px; letter-spacing: .03em; }
+    .system-figure { margin: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: 17px; background: var(--paper-2); box-shadow: var(--shadow); }
+    .system-figure img { width: 100%; height: auto; }
+
+    /* report */
+    .report-section { padding-top: 0; }
+    .report-card { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 38px; padding: 37px 39px; border: 2px solid var(--ink); border-radius: 22px; background: var(--ink); color: var(--paper); box-shadow: 7px 7px 0 var(--coral); }
+    .report-card .eyebrow { color: var(--yellow); }
+    .report-card h2 { margin-bottom: 14px; color: var(--paper); font-size: clamp(30px, 3.3vw, 44px); }
+    .report-card p { margin-bottom: 22px; color: #bbc9cb; font-size: 14px; line-height: 1.75; }
+    .report-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .report-actions .btn-primary { box-shadow: 3px 3px 0 var(--coral-deep); }
+    .report-actions .btn-ghost { border-color: var(--paper); background: transparent; color: var(--paper); box-shadow: 3px 3px 0 #50616a; }
+    .report-note { margin: 16px 0 0; color: #879a9e; font-size: 11px; }
+    .doc-stack { position: relative; height: 260px; }
+    .doc { position: absolute; width: 210px; height: 250px; padding: 22px 20px; border: 2px solid var(--ink); border-radius: 9px; background: var(--paper-2); color: var(--ink); box-shadow: 3px 3px 0 rgba(0, 0, 0, .2); }
+    .doc.one { left: 2%; top: 16px; transform: rotate(-7deg); background: var(--paper-3); }
+    .doc.two { left: 15%; top: 6px; transform: rotate(-2deg); }
+    .doc.three { left: 29%; top: 0; transform: rotate(5deg); background: var(--white); }
+    .doc .doc-kicker { display: block; margin-bottom: 21px; color: var(--coral-deep); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+    .doc h3 { margin-bottom: 7px; font-size: 25px; line-height: 1.25; }
+    .doc p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .doc .doc-rule { width: 38px; height: 4px; margin: 17px 0; background: var(--coral); }
+    .doc.three::after { content: "2026"; position: absolute; right: 17px; bottom: 14px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
+
+    /* footer */
+    .site-footer { padding: 44px 0 38px; background: var(--ink); color: var(--paper); }
+    .footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; }
+    .footer-brand { display: flex; align-items: flex-start; gap: 15px; }
+    .footer-brand img { width: 46px; height: 46px; border: 2px solid var(--paper); border-radius: 12px; }
+    .footer-brand strong { display: block; font-family: var(--display); font-size: 25px; }
+    .footer-brand span { display: block; margin-top: 1px; color: #aebdc1; font-size: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 9px 18px; align-items: center; justify-content: flex-end; color: #b8c7c9; font-size: 12px; }
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-meta { display: flex; justify-content: space-between; gap: 20px; margin-top: 28px; padding-top: 16px; border-top: 1px solid #42545c; color: #819499; font-family: var(--mono); font-size: 9px; letter-spacing: .02em; }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .stage { min-height: 500px; }
+      .hero h1 { font-size: clamp(46px, 8vw, 66px); }
+      .section-head, .ai-top { grid-template-columns: 1fr; gap: 16px; }
+      .system-grid { grid-template-columns: 1fr; }
+      .report-card { grid-template-columns: 1fr; }
+      .doc-stack { height: 240px; max-width: 420px; }
+    }
+    @media (max-width: 800px) {
+      .shell { width: min(var(--page), calc(100% - 34px)); }
+      .nav { flex-wrap: wrap; gap: 10px 18px; padding: 11px 0 0; }
+      .nav-links { order: 3; flex: 1 0 100%; gap: 20px; overflow-x: auto; padding: 9px 0 10px; border-top: 1px solid var(--line); white-space: nowrap; font-size: 12.5px; }
+      .nav-links a { padding: 2px 0; }
+      .nav-actions .btn { min-height: 34px; padding: 0 11px; font-size: 11.5px; }
+      .hero { padding-top: 42px; }
+      .reasons, .team-grid { grid-template-columns: 1fr; }
+      .extra-grid { grid-template-columns: 1fr; }
+      .portal-grid { grid-template-columns: 1fr; }
+      .ai-steps { grid-template-columns: repeat(2, 1fr); }
+      .ai-split { grid-template-columns: 1fr; }
+      .shot-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 15px; }
+      .hero h1 { font-size: 41px; }
+      .hero-lead { font-size: 15px; }
+      .stage { min-height: 410px; }
+      .ring { display: none; }
+      .browser { width: calc(100% - 34px); transform: rotate(1deg); }
+      .app-sticker { width: 68px; height: 68px; left: 1px; bottom: 36px; border-radius: 17px; padding: 4px; }
+      .app-sticker img { border-radius: 11px; }
+      .float-tag { font-size: 9px; padding: 5px 8px; }
+      .float-tag.a { top: 40px; right: 2px; }
+      .float-tag.b { right: 1px; bottom: 104px; }
+      .float-tag.c { left: 24px; top: 91px; }
+      .stage-badge { display: none; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .stat:nth-child(n+3) { margin-top: 14px; border-top: 1px solid var(--line); }
+      .portal { min-height: 0; }
+      .section { padding: 58px 0; }
+      .ai-band { padding: 58px 0; }
+      .ai-steps { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .ai-step { min-height: 130px; padding: 14px 12px; }
+      .report-card { padding: 27px 22px; }
+      .report-card .doc-stack { display: none; }
+      .doc-stack { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-links { justify-content: flex-start; }
+      .footer-meta { display: block; line-height: 1.8; }
+      .hero-actions .btn { flex: 1; }
+    }
+    @media (max-width: 400px) {
+      .shell { width: calc(100% - 26px); }
+      .brand strong { font-size: 18px; }
+      .brand img { width: 38px; height: 38px; }
+      .nav-actions .btn { display: none; }
+      .hero h1 { font-size: 37px; }
+      .hero-actions { gap: 8px; }
+      .hero-actions .btn { font-size: 12.5px; padding: 0 11px; min-height: 42px; }
+      .hero-actions .btn { flex-basis: 100%; }
+      .hero-note { font-size: 10.5px; }
+      .portal { padding: 21px 19px 18px; }
+      .portal h3 { font-size: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="码途 CodeTrail 首页">
+        <img src="assets/app-icon.png" alt="">
+        <span><strong>码途</strong><small>CODETRAIL</small></span>
+      </a>
+      <nav class="nav-links" aria-label="作品展示导航">
+        <a href="#product">作品</a>
+        <a href="#features">功能</a>
+        <a href="#ai">AI 过程</a>
+        <a href="#team">团队</a>
+        <a href="#report">课程报告</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="index.html">打开作品 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="kicker">2026 · FIRST EDITION / 新生编程闯关手册</div>
+          <h1>从第一行代码，<br><span class="title-mark">走到你的专业现场</span></h1>
+          <p class="hero-lead">六门语言，三十一个关卡。每学一个语法点，都能看到它在你的专业里怎么用；每走完一关，都离“我能做出来”近一点。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="index.html">进入作品 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="码途CodeTrail_课程报告.pdf">查看课程报告</a>
+            <a class="btn btn-ghost" href="../code-trail-android/dist/CodeTrail-1.2-debug.apk">Android 1.2</a>
+          </div>
+          <div class="hero-note">
+            <span><i class="dot"></i><b>无账号</b> · 打开就能学</span>
+            <span><i class="dot coral"></i><b>无服务器</b> · 进度只在本机</span>
+            <span><i class="dot" style="background:var(--sky)"></i><b>AI 接口</b> · 由使用者自行配置</span>
+          </div>
+          <div class="hero-stats" aria-label="作品数据">
+            <div class="stat"><strong>06</strong><span>门语言</span></div>
+            <div class="stat"><strong>31</strong><span>个关卡</span></div>
+            <div class="stat"><strong>62</strong><span>道练习</span></div>
+            <div class="stat"><strong>08</strong><span>个专业</span></div>
+          </div>
+        </div>
+
+        <div class="stage" aria-label="码途 CodeTrail 网页界面预览">
+          <span class="ring one" aria-hidden="true"></span>
+          <span class="ring two" aria-hidden="true"></span>
+          <span class="stage-badge">WEB + ANDROID</span>
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">code-trail / home</span></div>
+            <div class="browser-body"><img src="assets/preview.png" alt="码途 CodeTrail 首页预览"></div>
+          </div>
+          <div class="app-sticker"><img src="assets/app-icon.png" alt="码途 CodeTrail 机器人图标"></div>
+          <span class="float-tag a">语言群岛</span>
+          <span class="float-tag b">专业罗盘</span>
+          <span class="float-tag c">拍照问小码</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-paper" id="product">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Why CodeTrail</div>
+            <h2>我们做它，不是为了再做一个题库</h2>
+          </div>
+          <p class="section-lead">大一学编程，常见的卡点不是不努力，而是不知道从哪开始、不知道学了有什么用，以及遇到报错时不知道下一步该问谁。</p>
+        </div>
+        <div class="reasons">
+          <article class="reason">
+            <span class="num">01 / START</span>
+            <h3>先选自己的方向</h3>
+            <p>第一次打开先选专业；不选也能开始。之后随时能换，推荐路线和专业镜头都会跟着变。</p>
+          </article>
+          <article class="reason">
+            <span class="num">02 / STEP</span>
+            <h3>每关只差一小步</h3>
+            <p>一关七步：简报、两张概念卡、一个专业副本、两道练习、一次结算。短，但完整。</p>
+          </article>
+          <article class="reason">
+            <span class="num">03 / HELP</span>
+            <h3>卡住时，有下一步</h3>
+            <p>答错会给提示，连错会展示解析；看不懂的报错可以拍下来问小码。错题还会按节奏回来找你。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Four doors</div>
+            <h2>四扇门，各走各的航线</h2>
+          </div>
+          <p class="section-lead">首页只负责指路。语言、专业、玩法和档案各自成页，点进去再慢慢看，不用在一屏里挤完。</p>
+        </div>
+
+        <div class="portal-grid">
+          <a class="portal" href="index.html#/languages">
+            <div class="portal-top">
+              <span class="portal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"></polyline><polyline points="16 6 21 12 16 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+              </span>
+              <span class="portal-index">01 / LANGUAGES</span>
+            </div>
+            <h3>语言群岛</h3>
+            <p>C、Python、C++、Java、JavaScript、MATLAB。先看难度、投入和出口，再决定从哪座岛开始。</p>
+            <div class="portal-foot"><span>6 门语言 · 31 关</span><span>打开群岛 →</span></div>
+          </a>
+
+          <a class="portal" href="index.html#/majors">
+            <div class="portal-top">
+              <span class="portal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="16 8 14 14 8 16 10 10 16 8"></polygon></svg>
+              </span>
+              <span class="portal-index">02 / MAJORS</span>
+            </div>
+            <h3>专业罗盘</h3>
+            <p>8 个专业方向，给出主修、辅修和工具语言，以及建议深度与未来会用到的真实场景。</p>
+            <div class="portal-foot"><span>8 个方向 · 随时可换</span><span>查看航线 →</span></div>
+          </a>
+
+          <a class="portal" href="index.html#/how">
+            <div class="portal-top">
+              <span class="portal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 5.5v16"></path><path d="M8 7h8M8 11h6"></path></svg>
+              </span>
+              <span class="portal-index">03 / HOW</span>
+            </div>
+            <h3>闯关手册</h3>
+            <p>一关七步怎么走、答错扣不扣星、多少分钟一关——先看明白，再按下出发。</p>
+            <div class="portal-foot"><span>7 步 · 7-15 分钟</span><span>看看怎么玩 →</span></div>
+          </a>
+
+          <a class="portal" href="index.html#/profile">
+            <div class="portal-top">
+              <span class="portal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 17c.6-1.5 1.6-2.3 3-2.3s2.4.8 3 2.3"></path><path d="M15 9h3M15 13h3"></path></svg>
+              </span>
+              <span class="portal-index">04 / PROFILE</span>
+            </div>
+            <h3>我的档案</h3>
+            <p>护照、XP、星星、徽章和最近盖章。学习进度只留在当前浏览器，下一次打开还在原地。</p>
+            <div class="portal-foot"><span>护照 · 徽章 · 错题本</span><span>翻翻档案 →</span></div>
+          </a>
+        </div>
+
+        <div class="extra-grid">
+          <a class="extra" href="index.html#/review">
+            <span class="extra-mark" aria-hidden="true">↺</span>
+            <div><h3>错题复习</h3><p>答错的题自动收进错题本，按 1 / 3 / 7 / 14 / 30 天回来找你。</p></div>
+          </a>
+          <a class="extra" href="index.html#/ask">
+            <span class="extra-mark" aria-hidden="true">◉</span>
+            <div><h3>拍照问小码</h3><p>拍下代码或报错，写一句问题；AI 接口由你自己配置，没有 Key 也能先分享。</p></div>
+          </a>
+          <a class="extra" href="../code-trail-android/dist/CodeTrail-1.2-debug.apk">
+            <span class="extra-mark" aria-hidden="true">↓</span>
+            <div><h3>Android 1.2</h3><p>同一套学习功能装进手机，学习部分离线可用；APK 已构建并完成静态检查。</p></div>
+          </a>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="assets/showcase/ask-crop.png" alt="拍照问小码界面：左侧图片和问题，右侧回答区域">
+            <figcaption><b>拍照问小码 · 上传后</b>拍清楚、写一句问题，再看 AI 回答。没有配置接口时，仍然可以保存图片、分享问题。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/showcase/review-crop.png" alt="错题复习界面：今日待复习、错题总数与已掌握">
+            <figcaption><b>错题复习 · 间隔复习</b>答错不白错。今天的、明天的、错过的，都按节奏排好队。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-band" id="ai">
+      <div class="shell">
+        <div class="ai-top">
+          <div>
+            <div class="eyebrow">How we used AI</div>
+            <h2>让 AI 当副驾驶，而不是机长</h2>
+          </div>
+          <p class="section-lead">同一个方法，贯穿三个人：人先定问题，AI 加速，测试兜底。AI 负责给速度，负责人给方向。</p>
+        </div>
+
+        <div class="ai-steps">
+          <article class="ai-step"><span class="n">01</span><h3>人先定问题</h3><p>目标、边界、验收标准</p></article>
+          <article class="ai-step"><span class="n">02</span><h3>AI 出初稿</h3><p>文案、代码、测试、排查</p></article>
+          <article class="ai-step"><span class="n">03</span><h3>人做取舍</h3><p>删、改、重写、判断</p></article>
+          <article class="ai-step"><span class="n">04</span><h3>跑起来验证</h3><p>浏览器、编译、截图、数据</p></article>
+          <article class="ai-step"><span class="n">05</span><h3>复盘再迭代</h3><p>把有效方法留下来</p></article>
+        </div>
+
+        <div class="ai-split">
+          <div class="ai-card machine">
+            <h3>AI 擅长</h3>
+            <ul>
+              <li>快速起草结构、文案和代码</li>
+              <li>穷举方案、查 API 与报错</li>
+              <li>写测试脚本、整理长内容</li>
+            </ul>
+          </div>
+          <div class="ai-card human">
+            <h3>必须由人负责</h3>
+            <ul>
+              <li>懂学生、定取舍、做最终判断</li>
+              <li>隐私边界、内容真实性、交付责任</li>
+              <li>对结果签字，而不是把结果交给 AI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Three people, one delivery</div>
+            <h2>三个人，三块工程，一个交付</h2>
+          </div>
+          <p class="section-lead">内容、引擎、交付不是三份作业，而是同一条路上的三块拼图。每个人都知道别人做到哪里，也都能看见最后那个能打开的作品。</p>
+        </div>
+        <div class="team-grid">
+          <article class="member">
+            <div class="member-head">
+              <div class="initial">岩</div>
+              <div><h3>李岩</h3><div class="role">内容工程</div></div>
+            </div>
+            <div class="quote">把课程做对</div>
+            <p>让每一关既讲得清楚，也讲得和你的专业有关。定义关卡结构、推荐矩阵，逐条审校内容、代码与数值示例。</p>
+            <div class="member-tags"><span>课程结构</span><span>专业映射</span><span>内容审校</span></div>
+          </article>
+          <article class="member">
+            <div class="member-head">
+              <div class="initial">博</div>
+              <div><h3>刘博</h3><div class="role">学习引擎</div></div>
+            </div>
+            <div class="quote">把内容做活</div>
+            <p>让每次答题都有反馈，让每次错误都有下一次。实现闯关、判题、成长系统、错题复习和拍照问小码。</p>
+            <div class="member-tags"><span>闯关判分</span><span>错题复习</span><span>拍照问小码</span></div>
+          </article>
+          <article class="member">
+            <div class="member-head">
+              <div class="initial">江</div>
+              <div><h3>贾博江</h3><div class="role">跨端交付</div></div>
+            </div>
+            <div class="quote">把作品送到</div>
+            <p>让网页能被装进手机，也让每一次构建都可复查。负责响应式、Capacitor 封装、图标启动页与自动化验收。</p>
+            <div class="member-tags"><span>响应式</span><span>Android 封装</span><span>构建验收</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-paper" id="system">
+      <div class="shell system-grid">
+        <div class="system-copy">
+          <div class="eyebrow">Under the hood</div>
+          <h2>没有服务器，也能把 AI 和安卓装进去</h2>
+          <p>整套学习功能是纯静态网页：HTML、CSS 和原生 JavaScript，没有框架，也没有构建步骤。进度和 AI 接口配置保存在本机 localStorage；只有用户主动配置并点击“问小码”时，才会向所选接口发起请求。</p>
+          <ul class="system-facts">
+            <li><b>WEB</b> 无账号、无后端、进度留在本机</li>
+            <li><b>AI</b> BYOK：接口、模型、Key 都由使用者填写</li>
+            <li><b>ANDROID</b> Capacitor 6 + WebView，APK 1.2 已构建</li>
+            <li><b>VERIFY</b> 1440 / 390 / 320 响应式，关键流程回归通过</li>
+          </ul>
+        </div>
+        <figure class="system-figure">
+          <img src="assets/showcase/architecture.png" alt="码途 CodeTrail 系统架构图">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section report-section" id="report">
+      <div class="shell">
+        <div class="report-card">
+          <div>
+            <div class="eyebrow">Course report</div>
+            <h2>把过程写成一份可以复查的报告</h2>
+            <p>从项目背景、需求分析、系统设计与功能实现，到 AI 协作过程、测试验收、团队分工与不足，完整记录“码途 CodeTrail 1.2”是怎么做出来的。</p>
+            <div class="report-actions">
+              <a class="btn btn-primary" href="码途CodeTrail_课程报告.pdf">下载 PDF <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-ghost" href="码途CodeTrail_课程报告.docx">下载 Word 版</a>
+            </div>
+            <p class="report-note">PDF 适合直接查看；DOCX 可以继续编辑。报告中的截图、图表与数据均来自本项目的实际交付。</p>
+          </div>
+          <div class="doc-stack" aria-hidden="true">
+            <div class="doc one"><span class="doc-kicker">COURSE REPORT / 01</span><h3>项目背景<br>与目标</h3><div class="doc-rule"></div><p>从新生的真实困惑出发</p></div>
+            <div class="doc two"><span class="doc-kicker">COURSE REPORT / 02</span><h3>设计与<br>实现</h3><div class="doc-rule"></div><p>内容、引擎、交付三块工程</p></div>
+            <div class="doc three"><span class="doc-kicker">COURSE REPORT / 03</span><h3>测试与<br>复盘</h3><div class="doc-rule"></div><p>把可复查的过程留下来</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/app-icon.png" alt="">
+          <div>
+            <strong>码途 CodeTrail</strong>
+            <span>从第一行代码，走到你的专业现场。</span>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="页脚链接">
+          <a href="index.html">打开作品</a>
+          <a href="index.html#/languages">语言群岛</a>
+          <a href="index.html#/majors">专业罗盘</a>
+          <a href="码途CodeTrail_课程报告.pdf">课程报告</a>
+          <a href="../code-trail-android/dist/CodeTrail-1.2-debug.apk">Android 1.2</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>李岩 · 刘博 · 贾博江 / 2026</span>
+        <span>HTML + CSS + 原生 JavaScript · 无服务器 · BYOK</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
