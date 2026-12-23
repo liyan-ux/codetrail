@@ -243,10 +243,11 @@
     .ai-card.machine h3 { color: var(--mint); }
 
     /* team */
-    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .team-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 18px; align-items: stretch; }
     .member { --member: var(--yellow); padding: 23px 22px 21px; border: 2px solid var(--ink); border-top: 8px solid var(--member); border-radius: 18px; background: var(--paper-2); box-shadow: var(--shadow); }
-    .member:nth-child(2) { --member: var(--mint); }
-    .member:nth-child(3) { --member: var(--lilac); }
+    .team-side { display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
+    .team-side .member { --member: var(--lilac); display: flex; flex-direction: column; box-shadow: 4px 4px 0 var(--ink); }
+    .team-side .member:nth-child(2) { --member: var(--mint); }
     .member-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .initial { display: grid; place-items: center; flex: 0 0 auto; width: 59px; height: 59px; border: 2px solid var(--ink); border-radius: 50%; background: var(--member); box-shadow: 2px 2px 0 var(--ink); font-family: var(--display); font-size: 28px; font-weight: 800; }
     .member h3 { margin: 0; font-size: 23px; }
@@ -255,6 +256,28 @@
     .member p { margin-bottom: 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
     .member-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .member-tags span { padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink-2); font-size: 10.5px; font-weight: 700; }
+    .member-lead { display: flex; flex-direction: column; background: var(--ink); color: var(--paper); border-top-color: var(--yellow); box-shadow: 6px 6px 0 var(--coral); }
+    .member-lead .member-head { margin-bottom: 12px; }
+    .member-lead .initial { background: var(--yellow); color: var(--ink); box-shadow: 3px 3px 0 var(--paper); }
+    .member-lead h3 { color: var(--paper); font-size: 30px; }
+    .member-lead .role { color: var(--yellow); }
+    .member-lead .quote { color: var(--paper); font-size: 22px; margin-bottom: 6px; }
+    .member-badge { margin-left: auto; padding: 5px 10px; border: 1px solid #4a6170; border-radius: 999px; color: var(--yellow); font-family: var(--mono); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .work-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px; }
+    .work-col h4 { margin: 0 0 9px; color: var(--yellow); font-family: var(--mono); font-size: 10px; letter-spacing: .05em; }
+    .work-col.did h4 { color: var(--mint); }
+    .work-col ul { margin: 0; padding: 0; list-style: none; color: #c3d1d6; font-size: 12.5px; line-height: 1.75; }
+    .work-col li::before { content: "· "; color: var(--yellow); }
+    .work-col.did li::before { color: var(--mint); }
+    .work-leave { margin-top: 16px !important; padding-top: 14px; border-top: 1px solid #39515f; color: #aebdc1 !important; font-size: 11.5px !important; }
+    .work-leave b { color: var(--lilac); font-family: var(--mono); font-size: 10px; }
+    .work-decide { margin-top: 9px !important; color: #92a5ad !important; font-size: 11.2px !important; line-height: 1.6 !important; }
+    .work-decide b { color: var(--yellow); font-family: var(--mono); font-size: 10px; }
+    .team-side .member .quote { font-size: 19px; margin-bottom: 8px; }
+    .work-line { margin-top: 7px !important; font-size: 11.8px !important; line-height: 1.62 !important; }
+    .work-line b { color: var(--coral-deep); font-family: var(--mono); font-size: 10px; letter-spacing: .02em; }
+    .team-side .member .member-head { margin-bottom: 10px; }
+    .team-side .member .initial { width: 49px; height: 49px; font-size: 23px; }
 
     /* system */
     .system-grid { display: grid; grid-template-columns: .83fr 1.17fr; gap: 28px; align-items: center; }
@@ -315,6 +338,7 @@
       .nav-actions .btn { min-height: 34px; padding: 0 11px; font-size: 11.5px; }
       .hero { padding-top: 42px; }
       .reasons, .team-grid { grid-template-columns: 1fr; }
+      .team-side { grid-template-rows: auto; }
       .extra-grid { grid-template-columns: 1fr; }
       .portal-grid { grid-template-columns: 1fr; }
       .ai-steps { grid-template-columns: repeat(2, 1fr); }
@@ -335,6 +359,8 @@
       .float-tag.b { right: 1px; bottom: 104px; }
       .float-tag.c { left: 24px; top: 91px; }
       .stage-badge { display: none; }
+      .member-badge { display: none; }
+      .work-cols { grid-template-columns: 1fr; gap: 16px; }
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(3) { border-left: 0; padding-left: 0; }
       .stat:nth-child(n+3) { margin-top: 14px; border-top: 1px solid var(--line); }
@@ -595,38 +621,63 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">Three people, one delivery</div>
-            <h2>三个人，三块工程，一个交付</h2>
+            <h2>不是三等分：谁提出，谁落地</h2>
           </div>
-          <p class="section-lead">内容、引擎、交付不是三份作业，而是同一条路上的三块拼图。每个人都知道别人做到哪里，也都能看见最后那个能打开的作品。</p>
+          <p class="section-lead">分工按“提案—落地—验收”走，不是平均切成三份。李岩主导方向、内容与总装，工作量占大头；贾博江、刘博分别把跨端交付和学习引擎落地。</p>
         </div>
         <div class="team-grid">
-          <article class="member">
+          <article class="member member-lead">
             <div class="member-head">
               <div class="initial">岩</div>
-              <div><h3>李岩</h3><div class="role">内容工程</div></div>
+              <div><h3>李岩</h3><div class="role">主导 · 内容与总装（占大头）</div></div>
+              <span class="member-badge">提出 4 · 落地 4</span>
             </div>
-            <div class="quote">把课程做对</div>
-            <p>让每一关既讲得清楚，也讲得和你的专业有关。定义关卡结构、推荐矩阵，逐条审校内容、代码与数值示例。</p>
-            <div class="member-tags"><span>课程结构</span><span>专业映射</span><span>内容审校</span></div>
-          </article>
-          <article class="member">
-            <div class="member-head">
-              <div class="initial">博</div>
-              <div><h3>刘博</h3><div class="role">学习引擎</div></div>
+            <div class="quote">把方向变成能走的课程。</div>
+            <div class="work-cols">
+              <div class="work-col proposed">
+                <h4>提出</h4>
+                <ul>
+                  <li>先选专业，再选语言</li>
+                  <li>每关只解决一个小问题</li>
+                  <li>专业镜头落到真实工作台</li>
+                  <li>内容可判分、可审校</li>
+                </ul>
+              </div>
+              <div class="work-col did">
+                <h4>做了</h4>
+                <ul>
+                  <li>31 关结构与 62 道题</li>
+                  <li>8 个专业 × 推荐与深度</li>
+                  <li>题库、专业镜头与内容审校</li>
+                  <li>统稿、最终验收与交付</li>
+                </ul>
+              </div>
             </div>
-            <div class="quote">把内容做活</div>
-            <p>让每次答题都有反馈，让每次错误都有下一次。实现闯关、判题、成长系统、错题复习和拍照问小码。</p>
-            <div class="member-tags"><span>闯关判分</span><span>错题复习</span><span>拍照问小码</span></div>
+            <p class="work-leave"><b>留下</b> 课程数据、题库、专业罗盘、专业副本；以及课程报告与汇报材料。</p>
+            <p class="work-decide"><b>拍板</b> 先让一个新生走通一关，再扩展语言与专业；每个例子必须能跑、能判、能复查。</p>
           </article>
-          <article class="member">
-            <div class="member-head">
-              <div class="initial">江</div>
-              <div><h3>贾博江</h3><div class="role">跨端交付</div></div>
-            </div>
-            <div class="quote">把作品送到</div>
-            <p>让网页能被装进手机，也让每一次构建都可复查。负责响应式、Capacitor 封装、图标启动页与自动化验收。</p>
-            <div class="member-tags"><span>响应式</span><span>Android 封装</span><span>构建验收</span></div>
-          </article>
+          <div class="team-side">
+            <article class="member">
+              <div class="member-head">
+                <div class="initial">江</div>
+                <div><h3>贾博江</h3><div class="role">次主力 · 跨端交付</div></div>
+              </div>
+              <div class="quote">让作品真的装进手机。</div>
+              <p class="work-line"><b>提出</b> 网页和 Android 共用一套前端；离线资源随包，发布前先自动检查。</p>
+              <p class="work-line"><b>做了</b> Capacitor 封装、APK、图标/启动页、自动 QA 与安装说明。</p>
+              <div class="member-tags"><span>Android 封装</span><span>构建发布</span><span>自动验收</span></div>
+            </article>
+            <article class="member">
+              <div class="member-head">
+                <div class="initial">博</div>
+                <div><h3>刘博</h3><div class="role">次主力 · 学习引擎</div></div>
+              </div>
+              <div class="quote">让每次错误有下一次。</div>
+              <p class="work-line"><b>提出</b> 答错不扣 XP，但错题按节奏回来；拍照问由用户自己配 key。</p>
+              <p class="work-line"><b>做了</b> 闯关判题、三种题型、成长系统、错题复习与拍照问小码。</p>
+              <div class="member-tags"><span>闯关判分</span><span>间隔复习</span><span>拍照问小码</span></div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
